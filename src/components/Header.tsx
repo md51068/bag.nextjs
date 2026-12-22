@@ -58,41 +58,51 @@ export default function Header({
   return (
     <header className="absolute top-0 left-0 right-0 z-40 overflow-visible">
       <div className="w-full flex flex-col lg:flex-row items-stretch">
-        {/* Left side over terracotta-brown panel — drops down right as hero settles */}
-        <motion.div
-          initial={{ y: -90, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.75, delay: 0.95, ease: LUXURY_EASE }}
-          className="w-full lg:w-[61%] px-6 sm:px-10 lg:px-14 py-5 flex items-center justify-between lg:justify-start gap-8"
-        >
-          <Link
-            href="#hero"
-            className="font-display text-2xl sm:text-[26px] font-semibold tracking-wider text-white uppercase select-none"
+        {/* Left side over terracotta-brown panel — staggered drop-in as hero settles */}
+        <div className="w-full lg:w-[61%] px-6 sm:px-10 lg:px-14 py-5 flex items-center justify-between lg:justify-start gap-8">
+          <motion.div
+            initial={{ y: -72, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.75, delay: 0.9, ease: LUXURY_EASE }}
           >
-            VESORA
-          </Link>
+            <Link
+              href="#hero"
+              className="font-display text-2xl sm:text-[26px] font-semibold tracking-wider text-white uppercase select-none"
+            >
+              VESORA
+            </Link>
+          </motion.div>
 
           <nav className="hidden md:flex items-center gap-6 lg:gap-7 ml-2">
-            {NAV_ITEMS.map((item) => {
+            {NAV_ITEMS.map((item, idx) => {
               const isActive = activeNav === item.label;
               return (
-                <a
+                <motion.a
                   key={item.label}
                   href={item.href}
-                  className={`font-mono-tech text-[11px] tracking-[0.14em] uppercase transition-colors relative py-1 ${
+                  initial={{ y: -64, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{
+                    duration: 0.7,
+                    delay: 0.96 + idx * 0.045,
+                    ease: LUXURY_EASE,
+                  }}
+                  className={`font-mono-tech text-[11px] tracking-[0.14em] uppercase transition-colors relative py-1 group ${
                     isActive
                       ? "text-white font-medium"
                       : "text-white/80 hover:text-white"
                   }`}
                 >
                   {item.label}
-                  {isActive && (
+                  {isActive ? (
                     <motion.span
                       layoutId="nav-underline"
                       className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-white"
                     />
+                  ) : (
+                    <span className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-white/70 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
                   )}
-                </a>
+                </motion.a>
               );
             })}
           </nav>
@@ -118,13 +128,13 @@ export default function Header({
               {mobileMenuOpen ? "CLOSE" : "MENU"}
             </button>
           </div>
-        </motion.div>
+        </div>
 
         {/* Right side over white panel */}
         <motion.div
-          initial={{ y: -90, opacity: 0 }}
+          initial={{ y: -72, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.75, delay: 1.0, ease: LUXURY_EASE }}
+          transition={{ duration: 0.75, delay: 1.05, ease: LUXURY_EASE }}
           className="hidden lg:flex w-[39%] px-8 xl:px-12 py-5 items-center justify-end gap-6"
         >
           {/* Search input with live dropdown */}
@@ -195,8 +205,8 @@ export default function Header({
           {/* Utility icons */}
           <div className="flex items-center gap-5 text-[#4E352B]">
             <motion.button
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.94 }}
+              whileHover={{ scale: 1.12 }}
+              whileTap={{ scale: 0.92 }}
               type="button"
               onClick={onOpenWishlist}
               className="relative p-1 hover:text-[#7C5445] transition-colors cursor-pointer"
@@ -211,8 +221,8 @@ export default function Header({
             </motion.button>
 
             <motion.button
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.94 }}
+              whileHover={{ scale: 1.12 }}
+              whileTap={{ scale: 0.92 }}
               type="button"
               onClick={onOpenCart}
               className="relative p-1 hover:text-[#7C5445] transition-colors cursor-pointer"
@@ -231,8 +241,8 @@ export default function Header({
             </motion.button>
 
             <motion.button
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.94 }}
+              whileHover={{ scale: 1.12 }}
+              whileTap={{ scale: 0.92 }}
               type="button"
               onClick={onOpenAccount}
               className="p-1 hover:text-[#7C5445] transition-colors cursor-pointer"
